@@ -7,6 +7,7 @@ package views;
 
 
 import data.Persistencia;
+import domain.Marca;
 //import domain.Marca;
 import domain.Sucursal;
 import domain.Vehiculo;
@@ -193,17 +194,19 @@ public class AltaVehiculoView extends javax.swing.JFrame {
                         .addComponent(jLabel10)
                         .addComponent(kmrecorrer, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4)
-                    .addComponent(marca, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(kmxlitro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel11))
+                    .addComponent(jLabel11)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel4)
+                        .addComponent(marca, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
-                    .addComponent(pais, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(litrosextra, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel12))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel5)
+                        .addComponent(pais, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel12)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6)
@@ -236,7 +239,7 @@ public class AltaVehiculoView extends javax.swing.JFrame {
             
             String nombreM = marca.getText(); 
             String Pais = pais.getText(); 
-            Marca marcaSel = marca.getText() ;
+            Marca marcaSel = new Marca(nombreM+","+Pais) ;
             
             Sucursal suc = Persistencia.getSucursales().get(0); 
             
@@ -248,7 +251,7 @@ public class AltaVehiculoView extends javax.swing.JFrame {
                 System.out.println("Entró a Eléctrico");
                 double capacidadBat = 16.00;
                 // Instancia de Eléctrico
-                nuevoVehiculo = new VehiculoElectrico(VehiculoTipo.ELECTRICO, valorPatente, marcaSel, 
+                nuevoVehiculo = new VehiculoElectrico(VehiculoTipo.ELECTRICO, valorPatente,  marcaSel, 
                         nombreModelo, numAnio, capacidadCarga, suc, capacidadBat);
             } else {
                 // Datos para combustible (Km/Litro y Litros Extra)
@@ -265,7 +268,7 @@ public class AltaVehiculoView extends javax.swing.JFrame {
 
             // Avisar al usuario
             JOptionPane.showMessageDialog(this, "Vehículo guardado con éxito");
-            this.dispose(); // Cierra la ventana de carga
+          
 
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "Error: Verifique que el año y las capacidades sean números válidos.");
